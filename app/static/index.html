@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>Smart Cart</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">BACSE291 PROTOTYPE</p>
+      <h1>Smart Shopping Cart</h1>
+    </div>
+    <div id="status" class="status"><span></span> Connecting</div>
+  </header>
+
+  <main>
+    <section class="hero panel">
+      <div>
+        <p class="eyebrow">HARDWARE-FREE TEST MODE</p>
+        <h2>Simulate a product crossing the camera gate</h2>
+        <p>ADD sends IR-A → IR-B. REMOVE sends IR-B → IR-A. Three virtual image frames are voted on before the bill changes.</p>
+      </div>
+      <div class="sensor-legend" aria-label="Sensor direction legend">
+        <span><b>A → B</b> Add</span>
+        <span><b>B → A</b> Remove</span>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SCAN SIMULATOR</p>
+            <h2>Products</h2>
+          </div>
+        </div>
+        <div id="products" class="product-grid" aria-live="polite"></div>
+      </div>
+
+      <aside class="panel cart-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LIVE BILL</p>
+            <h2>Your cart</h2>
+          </div>
+          <button id="reset" class="text-button">Reset</button>
+        </div>
+        <div id="cart-empty" class="empty-state">Scan a product to begin.</div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="total-row">
+          <span><b id="item-count">0</b> items</span>
+          <strong id="total">₹0.00</strong>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel events-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">AUDIT TRAIL</p>
+          <h2>Recent scan events</h2>
+        </div>
+      </div>
+      <div id="events" class="events-list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
