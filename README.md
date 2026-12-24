@@ -1,4 +1,14 @@
-# BACSE291 Smart Shopping Cart
+# Smart Shopping Cart
+
+**An event-driven shopping-cart software prototype that converts simulated directional scans and multi-frame predictions into validated cart updates, a live bill and an audit trail.**
+
+[Demo instructions](#demonstrate-the-transaction-flow) · [Architecture](docs/HOW_IT_WORKS.md)
+
+> **Project status:** Software-only demonstration; ESP32-CAM, physical sensors and trained recognition model are not integrated.
+
+![Illustrative Smart Shopping Cart workflow: Scan: A/B direction → Vote: Frame predictions → Update: FastAPI + SQLite → Display: Cart & audit trail](docs/portfolio-flow.svg)
+
+<sub>Animated workflow illustration; not a recording or performance result.</sub>
 
 A low-cost, stationary smart-shopping-cart prototype. The final architecture
 uses an ESP32-CAM and two IR sensors at a scan gate, while a laptop performs
