@@ -1,19 +1,19 @@
 # Smart Shopping Cart
 
-**An event-driven shopping-cart software prototype that converts simulated directional scans and multi-frame predictions into validated cart updates, a live bill and an audit trail.**
+A simulated scan changes the bill only after the software checks the direction of movement and votes across three image predictions.
 
-[Demo instructions](#demonstrate-the-transaction-flow) · [Architecture](docs/HOW_IT_WORKS.md)
+[Demo instructions](#demonstrate-the-transaction-flow) · [Architecture](docs/HOW_IT_WORKS.md) · [Run the tests](#run-the-tests)
 
 > **Project status:** Software-only demonstration; ESP32-CAM, physical sensors and trained recognition model are not integrated.
+
+**Try removing the same item twice**  
+Add an Oreo pack, remove it, then remove it again. The second removal should be rejected. Compare the unchanged bill with the event history to see how the system handles invalid scans.
 
 ![Illustrative Smart Shopping Cart workflow: Scan: A/B direction → Vote: Frame predictions → Update: FastAPI + SQLite → Display: Cart & audit trail](docs/portfolio-flow.svg)
 
 <sub>Animated workflow illustration; not a recording or performance result.</sub>
 
-A low-cost, stationary smart-shopping-cart prototype. The final architecture
-uses an ESP32-CAM and two IR sensors at a scan gate, while a laptop performs
-product recognition, transaction processing, database storage, and web serving.
-The smartphone is the customer interface.
+The planned physical system pairs an ESP32-CAM and two IR sensors with a laptop and a phone-based cart display.
 
 ## Current status
 
